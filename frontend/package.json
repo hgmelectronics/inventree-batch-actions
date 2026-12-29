@@ -1,0 +1,11 @@
+{
+  "name": "inventree-batch-actions-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  }
+}

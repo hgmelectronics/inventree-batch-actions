@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventree-batch-actions"
+version = "0.2.0"
+description = "InvenTree plugin: apply one action to a list of serial numbers (create or complete build outputs, record tests, convert to a variant)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "HGM Automotive Electronics" }]
+
+[project.urls]
+Homepage = "https://github.com/hgmelectronics/inventree-batch-actions"
+
+[project.entry-points."inventree_plugins"]
+BatchActions = "inventree_batch_actions.plugin:BatchActionsPlugin"
+
+[tool.setuptools]
+packages = ["inventree_batch_actions"]
+
+[tool.setuptools.package-data]
+inventree_batch_actions = ["static/.vite/*", "static/assets/*"]
