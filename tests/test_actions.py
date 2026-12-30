@@ -13,6 +13,7 @@ from audit.models import AuditLogEntry
 from build.models import Build, BuildItem
 from build.status_codes import BuildStatus
 from common.models import InvenTreeSetting
+from InvenTree.api_version import INVENTREE_API_VERSION
 from InvenTree.unit_test import InvenTreeAPITestCase
 from part.models import BomItem, Part, PartTestTemplate
 from plugin import registry
@@ -450,13 +451,16 @@ class ActionTests(InvenTreeAPITestCase):
         """Each action is allowed exactly when InvenTree's API allows it."""
         (item,) = self.outputs(self.build_sport, 'CS3-1')
         build, test, convert = {'create', 'complete'}, {'test_pass', 'test_fail'}, {'convert'}
+        # From API version 586 InvenTree asks for the role action each endpoint names;
+        # before that, it also asks for 'add'
+        by_action = INVENTREE_API_VERSION >= 586
         for roles, allowed in (
             ([], set()),
             (['stock.view'], set()),
-            (['stock.change'], set()),
+            (['stock.change'], convert if by_action else set()),
             (['stock.add'], test | convert),  # InvenTree turns on "change" with "add"
             (['build.view'], set()),
-            (['build.change'], set()),
+            (['build.change'], {'complete'} if by_action else set()),
             (['build.add'], build),
             (['stock.change', 'build.add'], build | convert),
         ):
